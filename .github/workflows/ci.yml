@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Syntax check
+        run: python3 -m py_compile server.py tests/test_server.py
+
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Verify static image asset references
+        run: |
+          python3 -c '
+          import re
+          from pathlib import Path
+          refs = set()
+          for p in [Path("server.py")] + list(Path("static").glob("*.js")):
+              refs.update(re.findall(r"/(?:scenes|avatars)/[A-Za-z0-9_.-]+\.(?:jpg|png|webp)", p.read_text(encoding="utf-8")))
+          missing = sorted(r for r in refs if not (Path("static") / r.lstrip("/")).exists())
+          print(f"Checked assets: {len(refs)}, Missing: {missing}")
+          assert not missing, f"Missing assets: {missing}"
+          '

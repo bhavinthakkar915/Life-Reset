@@ -1,0 +1,23 @@
+# Local SQLite database (contains personal progress, workouts, meals, health logs)
+lifereset.db
+lifereset.db-wal
+lifereset.db-shm
+*.db
+
+# Health sync drops & processed archives
+health_inbox/*.json
+health_inbox/*.csv
+health_inbox/processed/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Environment & OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db

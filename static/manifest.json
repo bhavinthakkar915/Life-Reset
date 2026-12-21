@@ -1,0 +1,16 @@
+{
+  "name": "Life Reset — 66 Day Habit",
+  "short_name": "Life Reset",
+  "description": "66-day habit transformation, RPG character stats, daily quests, focus shield, AI calorie & step logs.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050806",
+  "theme_color": "#1f7a4c",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

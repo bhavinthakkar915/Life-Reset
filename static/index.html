@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#050806" />
+  <title>Life Reset — 66 Day Habit RPG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <canvas id="forest-particles" class="forest-particles" aria-hidden="true"></canvas>
+  <div class="app-shell">
+    <!-- Top Status Bar (matches Screenshot 1: 🔥 streak | 🏆 trophies | ✦ XP | ⌚ | ⚙) -->
+    <header id="hud-header" class="top-status-bar hidden">
+      <div class="top-pills-left">
+        <button id="pill-streak" class="status-pill status-pill-orange" title="Current Streak">🔥 0</button>
+        <button id="pill-ach" class="status-pill" title="Achievements">🏆 0</button>
+        <button id="pill-xp" class="status-pill" title="Your Rating & Level">✦ 0</button>
+      </div>
+      <div class="top-actions-right">
+        <button id="btn-health-sync" class="sq-icon-btn" title="Google Health / Fitbit & Tools">⌚</button>
+        <button id="btn-settings" class="sq-icon-btn" title="Settings & Hard Mode">⚙</button>
+      </div>
+    </header>
+
+    <!-- Main Viewports -->
+    <main id="main-content" class="main-content">
+      <section id="view-onboarding" class="view"></section>
+      <section id="view-today" class="view hidden"></section>
+      <section id="view-workouts" class="view hidden"></section>
+      <section id="view-insight" class="view hidden"></section>
+      <section id="view-season" class="view hidden"></section>
+      <section id="view-profile" class="view hidden"></section>
+      <!-- Sub-pages reachable from top pills & cards (Your Rating, Achievements, Health & Bio Tools) -->
+      <section id="view-rating" class="view hidden"></section>
+      <section id="view-achievements" class="view hidden"></section>
+      <section id="view-tools" class="view hidden"></section>
+    </main>
+
+    <!-- 5-Tab Bottom Navigation -->
+    <nav id="bottom-nav" class="bottom-nav hidden" aria-label="Primary Navigation">
+      <button class="nav-btn active" data-tab="today">
+        <span class="nav-icon">🔥</span>
+        <span class="nav-label">Today</span>
+      </button>
+      <button class="nav-btn" data-tab="workouts">
+        <span class="nav-icon">💪</span>
+        <span class="nav-label">Workouts</span>
+      </button>
+      <button class="nav-btn" data-tab="insight">
+        <span class="nav-icon">📈</span>
+        <span class="nav-label">Insight</span>
+      </button>
+      <button class="nav-btn" data-tab="season">
+        <span class="nav-icon">🏆</span>
+        <span class="nav-label">Season</span>
+      </button>
+      <button class="nav-btn" data-tab="profile">
+        <span class="nav-icon">👤</span>
+        <span class="nav-label">Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast, XP Burst, Level-Up & Modal Layer -->
+  <div id="xp-burst-layer" class="xp-burst-layer" aria-hidden="true"></div>
+  <div id="toast-container" class="toast-container"></div>
+  <div id="levelup-overlay" class="levelup-overlay hidden"></div>
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div id="modal-box" class="modal-box"></div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
